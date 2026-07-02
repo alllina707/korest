@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корочки.есть - Панель администратора</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-name" href="#">Корочки.<span>есть</span></a>
+            <span class="badge bg-warning text-dark ms-2">Админ</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin.html">Панель</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Выйти</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 text-center rounded-4">
+                    <h3 class="h2 fw-bold text-primary">12</h3>
+                    <p class="text-muted small mb-0">Всего заявок</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 text-center rounded-4">
+                    <h3 class="h2 fw-bold text-warning">4</h3>
+                    <p class="text-muted small mb-0">Новые</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 text-center rounded-4">
+                    <h3 class="h2 fw-bold text-info">5</h3>
+                    <p class="text-muted small mb-0">В обучении</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 text-center rounded-4">
+                    <h3 class="h2 fw-bold text-success">3</h3>
+                    <p class="text-muted small mb-0">Завершены</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div id="adminSlider" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded-4">
+                        <div class="carousel-item active">
+                            <img src="https://avatars.mds.yandex.net/i?id=d0a927ac4f7cb7171044a534d569b978_l-5232865-images-thumbs&n=13" class="d-block w-100" alt="Слайд 1" height="90">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://avatars.mds.yandex.net/i?id=cfadbdd2097922bedd860a50c7933871_l-5269428-images-thumbs&n=13" class="d-block w-100" alt="Слайд 2" height="90">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="btn-group w-100" role="group">
+                    <button class="btn btn-outline-primary active admin-filter" data-filter="all">Все</button>
+                    <button class="btn btn-outline-primary admin-filter" data-filter="new">Новые</button>
+                    <button class="btn btn-outline-primary admin-filter" data-filter="study">Обучение</button>
+                    <button class="btn btn-outline-primary admin-filter" data-filter="completed">Завершены</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover admin-table">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Курс</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-status="new">
+                                <td>Иванов Иван</td>
+                                <td>Frontend-разработка на React</td>
+                                <td>01.05.2026</td>
+                                <td><span class="badge bg-primary">Новая</span></td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-success" onclick="changeStatus(this, 'study')">Обучение</button>
+                                        <button class="btn btn-danger" onclick="changeStatus(this, 'completed')">Завершить</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-status="new">
+                                <td>Петрова Мария</td>
+                                <td>Управление проектами PMP</td>
+                                <td>15.06.2026</td>
+                                <td><span class="badge bg-primary">Новая</span></td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-success" onclick="changeStatus(this, 'study')">Обучение</button>
+                                        <button class="btn btn-danger" onclick="changeStatus(this, 'completed')">Завершить</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-status="study">
+                                <td>Сидоров Алексей</td>
+                                <td>Основы Python для Data Science</td>
+                                <td>15.03.2026</td>
+                                <td><span class="badge bg-warning text-dark">Идет обучение</span></td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-success" onclick="changeStatus(this, 'completed')">Завершить</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-status="completed">
+                                <td>Козлова Екатерина</td>
+                                <td>Кибербезопасность для начинающих</td>
+                                <td>20.12.2025</td>
+                                <td><span class="badge bg-success">Обучение завершено</span></td>
+                                <td><span class="text-muted small">—</span></td>
+                            </tr>
+
+                            <tr data-status="study">
+                                <td>Попов Дмитрий</td>
+                                <td>Маркетинг и SMM</td>
+                                <td>10.04.2026</td>
+                                <td><span class="badge bg-warning text-dark">Идет обучение</span></td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-success" onclick="changeStatus(this, 'completed')">Завершить</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
